@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>听墨音频示例：通勤复习、跟读文稿和重点句循环</title>
+<meta name="description" content="播放一段原始笔记音频，跟着文字听，试试重复播放重点句。">
+<link rel="canonical" href="https://tingmo.quinnverse.tech/examples/commute-review/">
+<meta property="og:title" content="听墨音频示例：通勤复习、跟读文稿和重点句循环">
+<meta property="og:description" content="播放一段原始笔记音频，跟着文字听，试试重复播放重点句。">
+<meta property="og:url" content="https://tingmo.quinnverse.tech/examples/commute-review/"><meta name="twitter:card" content="summary">
+<style>:root{--paper:#f7f1e8;--ink:#32291f;--brand:#77482a;--line:#e4d6c5}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,sans-serif}a{color:var(--brand)}header{border-bottom:1px solid var(--line)}nav,main,footer{width:min(100% - 40px,1030px);margin:auto}nav{display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:66px}nav a{font-weight:700;text-decoration:none}.hero{padding:64px 0 36px}.eyebrow{color:var(--brand);font-weight:700}.lead{max-width:57ch;color:#4a544e;font-size:1.13rem}h1,h2,h3{line-height:1.15;letter-spacing:-.025em}h1{font-size:clamp(2.35rem,6vw,4.1rem);max-width:17ch;margin:.25em 0}h2{font-size:1.65rem;margin:0 0 .65em}h3{margin:.1em 0 .5em}.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,36px);margin:0 0 20px}.split{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 0}.btn,button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:700;padding:10px 16px;text-decoration:none;cursor:pointer}.ghost{background:#fff;color:var(--brand)}.muted{color:#4c574f}.tag{font-size:.88rem;color:var(--brand);font-weight:700}.sample{background:var(--paper);padding:16px;border-radius:12px}label{display:block;font-weight:650}input{display:block;width:100%;padding:10px;margin:5px 0 13px;border:1px solid #849187;border-radius:8px;font:inherit;background:white;color:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:3px}audio{width:100%}ol{padding-left:1.5em}footer{padding:22px 0 34px;color:#4a544e}[hidden]{display:none!important}@media(max-width:520px){.hero{padding-top:35px}nav,main,footer{width:calc(100% - 28px)}}</style>
+</head>
+<body>
+<header><nav aria-label="站点"><a href="/">听墨 TingMo</a></nav></header>
+<main>
+<section class="hero"><p class="eyebrow">音频示例</p><h1>通勤时，怎么听一段笔记？</h1><p class="lead">播放一段原始笔记音频，跟着文字听，试试重复播放重点句。</p></section>
+<section class="panel"><h2>听一段示例笔记</h2><p>音频来自这段自写文字。可以先完整听一遍，再循环难点。</p><audio id="note" controls preload="none" src="note.m4a">你的浏览器不支持内嵌音频。</audio>
+<p class="sample" id="transcript">复习一段专业课笔记时，先听完整段，找出主题。听到容易混淆的概念，就回放那一句。最后暂停，把定义和一个例子用自己的话说出来。如果卡住，回到原句，再试一次。</p>
+<div class="actions"><button id="loop" type="button" aria-pressed="false">循环重点句</button><a href="note.m4a">打开音频文件</a></div><p id="loop-result" role="status"></p></section>
+<section class="panel"><h2>换成你的笔记</h2><p>先导入一小段，然后播放、跟读和复述。散步或通勤时也可以按句复习。</p><a class="btn" href="/">打开听墨</a></section>
+<script>
+const audio=document.querySelector('#note');
+const loop=document.querySelector('#loop');
+const status=document.querySelector('#loop-result');
+let enabled=false;
+function seek(){
+  audio.currentTime=0;
+  const starting=audio.play();
+  if(starting) starting.catch(()=>{status.textContent='请点击音频播放器的播放按钮。';});
+}
+loop.addEventListener('click',()=>{
+  enabled=!enabled;
+  loop.setAttribute('aria-pressed',String(enabled));
+  loop.textContent=enabled?'停止循环':'循环重点句';
+  status.textContent=enabled?'正在重复播放开头的重点句。':'已停止循环，可以继续听。';
+  if(enabled) seek();
+});
+audio.addEventListener('timeupdate',()=>{if(enabled && audio.currentTime>=5.19) audio.currentTime=0;});
+</script>
+</main>
+<footer><a href="https://quinnverse.tech/">Quinnverse</a></footer>
+</body>
+</html>
