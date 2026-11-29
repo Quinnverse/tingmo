@@ -1,26 +1,29 @@
 /* ============================================================
-   license.js · 纯前端离线激活（cloze / tingmo 共用）  v2
+   license.js · 纯前端离线激活（cloze / tingmo 共用）  v3
    ------------------------------------------------------------
-   变化（v2）：从「终身整站」改成「按功能包 + 按周期（7/30/365 天）」。
-   sku 形如 cloze-a / cloze-b / cloze-c / tingmo-a / tingmo-b / tingmo-c，
-   到期时间写在签名里，到期后自动失效，不需要服务器。
+   v3 改动（对应 R1 商业化调整）：
+   1. 签名里只写「有效天数」，到期时间 = 激活那一刻 + 天数（页面承诺：从激活当天算）。
+   2. 同一张码在同一设备重复粘贴不会延长有效期（按订单 issued 去重）。
+   3. 记录 lastSeen，系统时间被往回调超过 6 小时 → 判定异常，按过期处理。
+   4. 只卖 Pro（sku 仍保留 a/b/c 位，当前只用 a；b/c 上线后无需改前端）。
    ------------------------------------------------------------
    用法：
      <script src="/js/license.js"></script>
-     QVPro.has('cloze','export')        // 该功能是否可用
-     QVPro.tier('cloze')                // 'a' | 'b' | 'c' | null
-     QVPro.exp('cloze')                 // Unix 秒，null=未激活
-     await QVPro.activate(code,'cloze') // 输入框提交，返回 {ok, sku, tier, exp, reason}
+     QVPro.has('cloze','unlimited')
+     QVPro.tier('cloze')                 // 'a' | 'b' | 'c' | null
+     QVPro.exp('cloze')                  // Unix 秒，null=未激活
+     await QVPro.activate(code,'cloze')  // {ok, sku, tier, days, exp, order, reason}
    ============================================================ */
 (function (root) {
   'use strict';
 
-  // ← node keygen.mjs init 打印的公钥
   var PUB_KEY_B64U = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEnYy08TiWvktBxmMFz75UlqokPqv13wL1oGBabDM668-dvPbW7ShzoobeH2xGhaw64NzQ06ZAPJ25jLsAyX21dQ';
-  var STORE_KEY = 'qv_pro_v2';
+  var STORE_KEY = 'qv_pro_v3';
+  var CLOCK_KEY = 'qv_last_seen';
   var VER = 'QVP1';
+  var SKEW_LIMIT = 6 * 3600; // 秒：本地时间往回拨超过 6 小时视为异常
 
-  // 功能矩阵：sku → 该套餐解锁的功能名
+  // sku → 解锁的功能（b/c 留给后续，前端不用再改）
   var MATRIX = {
     'cloze-a': ['unlimited'],
     'cloze-b': ['rules', 'export', 'archive'],
@@ -50,6 +53,18 @@
     return keyPromise;
   }
 
+  /* ---------- 系统时间防回拨 ---------- */
+  function clockOk() {
+    var now = Math.floor(Date.now() / 1000);
+    var seen = 0;
+    try { seen = Number(localStorage.getItem(CLOCK_KEY) || 0); } catch (e) { seen = 0; }
+    if (seen && now < seen - SKEW_LIMIT) return false;
+    if (!seen || now > seen + 60) {
+      try { localStorage.setItem(CLOCK_KEY, String(now)); } catch (e) {}
+    }
+    return true;
+  }
+
   async function verify(code) {
     code = String(code || '').trim().replace(/\s+/g, '');
     var parts = code.split('.');
@@ -70,13 +85,9 @@
     if (!ok) return { ok: false, reason: '激活码无效' };
 
     var f = new TextDecoder().decode(payloadBytes).split('|');
-    var res = { ok: true, sku: f[0], exp: Number(f[1] || 0), order: f[2] || '', issued: Number(f[3] || 0) };
+    var res = { ok: true, sku: f[0], days: Number(f[1] || 0), order: f[2] || '', issued: Number(f[3] || 0) };
     if (!MATRIX[res.sku]) { res.ok = false; res.reason = '激活码对应的套餐已下线'; return res; }
-    if (res.exp > 0 && Date.now() / 1000 > res.exp) {
-      res.ok = false;
-      res.reason = '已到期（' + new Date(res.exp * 1000).toLocaleDateString('zh-CN') + '）';
-      return res;
-    }
+    if (!res.days) { res.ok = false; res.reason = '激活码未包含有效期'; return res; }
     return res;
   }
 
@@ -87,27 +98,23 @@
 
   function active(site) {
     var all = readAll();
-    for (var sku in all) {
-      if (all[sku] && all[sku].site === site) return all[sku];
-    }
+    for (var k in all) if (all[k] && all[k].site === site) return all[k];
     return null;
   }
 
   var QVPro = {
     verify: verify,
 
-    /** 当前站点生效的套餐 tier：'a' | 'b' | 'c' | null */
     tier: function (site) {
       var rec = active(site);
-      if (!rec) return null;
+      if (!rec || !clockOk()) return null;
       if (rec.exp > 0 && Date.now() / 1000 > rec.exp) return null;
       return rec.tier;
     },
 
-    /** 功能是否可用，例如 has('cloze','export') */
     has: function (site, feature) {
       var rec = active(site);
-      if (!rec) return false;
+      if (!rec || !clockOk()) return false;
       if (rec.exp > 0 && Date.now() / 1000 > rec.exp) return false;
       var list = MATRIX[site + '-' + rec.tier] || [];
       return list.indexOf(feature) !== -1;
@@ -115,10 +122,19 @@
 
     exp: function (site) {
       var rec = active(site);
-      return rec ? rec.exp : null;
+      if (!rec) return null;
+      return rec.exp;
     },
 
-    /** 激活。expectedSite 防止把另一站的码粘进来 */
+    /** 是否处于「未激活 / 到期 / 时间异常」 */
+    state: function (site) {
+      var rec = active(site);
+      if (!rec) return 'free';
+      if (!clockOk()) return 'clock';
+      if (rec.exp > 0 && Date.now() / 1000 > rec.exp) return 'expired';
+      return 'pro';
+    },
+
     activate: async function (code, expectedSite) {
       var res = await verify(code);
       if (!res.ok) return res;
@@ -126,11 +142,28 @@
       if (expectedSite && site !== expectedSite) {
         return { ok: false, reason: '这是「' + site + '」的激活码，本站用不了' };
       }
+
       var all = readAll();
-      all[res.sku] = { site: site, tier: res.sku.split('-')[1], exp: res.exp, order: res.order, issued: res.issued, at: Date.now() };
+      var existing = null;
+      for (var k in all) {
+        if (all[k] && all[k].issued === res.issued && all[k].order === res.order) existing = all[k];
+      }
+      if (existing) {
+        // 同一张码重复粘贴：不延长，直接回显原到期时间
+        return { ok: true, sku: existing.sku, tier: existing.tier, days: existing.days,
+                 exp: existing.exp, order: existing.order, site: site, already: true };
+      }
+
+      var now = Math.floor(Date.now() / 1000);
+      var exp = now + res.days * 86400;
+      var rec = { site: site, tier: res.sku.split('-')[1], days: res.days, exp: exp,
+                  order: res.order, issued: res.issued, activatedAt: now };
+      all[res.sku] = rec;
       writeAll(all);
+      try { localStorage.setItem(CLOCK_KEY, String(now)); } catch (e) {}
       res.site = site;
-      res.tier = res.sku.split('-')[1];
+      res.tier = rec.tier;
+      res.exp = exp;
       return res;
     },
 

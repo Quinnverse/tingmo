@@ -10,10 +10,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 <link rel="canonical" href="https://tingmo.quinnverse.tech/">
+<link rel="alternate" hreflang="en" href="https://tingmo.quinnverse.tech/en/">
+<link rel="alternate" hreflang="x-default" href="https://tingmo.quinnverse.tech/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "听墨 TingMo", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "zh-CN", "url": "https://tingmo.quinnverse.tech/", "description": "把要背的文字自动分句朗读成音频，带同步文稿高亮、单句循环、录音自背与按日周月听读记录。", "featureList": ["粘贴或导入文字自动分句", "当前句高亮与自动滚动", "点句跳读、单句循环", "0.75×–2× 倍速", "录音自背并回放", "按日周月听读记录"], "offers": [{"@type": "Offer", "name": "免费版", "price": "0", "priceCurrency": "CNY", "availability": "https://schema.org/InStock"},{"@type": "Offer", "name": "扩容包（按天买）", "price": "6", "priceCurrency": "CNY", "availability": "https://schema.org/InStock"}], "isAccessibleForFree": true}</script>
 
 </head>
-<body>
+<body data-qv-page="product_visit">
   <div id="app">
 
     <!-- 文库（首页） -->
@@ -26,6 +28,7 @@
         <span class="topbar-spacer"></span>
         <span id="home-today" class="home-pill">今日 0 句</span>
         <a id="btn-pro" href="/pro/" class="btn-icon" style="text-decoration:none">✨ Pro</a>
+        <a href="/en/" hreflang="en" class="btn-icon" style="text-decoration:none">EN</a>
         <button id="btn-stats" class="btn-icon">📊 记录</button>
         <button id="btn-new" data-qv="first_import" data-product="tingmo" class="btn-primary">＋ 导入</button>
       </header>

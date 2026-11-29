@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tingmo · your notes, read aloud</title>
+  <meta name="description" content="Tingmo turns notes you need to remember into audio: synced transcript, record-yourself playback, and daily/weekly/monthly listening stats." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+<link rel="canonical" href="https://tingmo.quinnverse.tech/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://tingmo.quinnverse.tech/">
+<link rel="alternate" hreflang="en" href="https://tingmo.quinnverse.tech/en/">
+<link rel="alternate" hreflang="x-default" href="https://tingmo.quinnverse.tech/">
+<link rel="alternate" hreflang="en" href="https://tingmo.quinnverse.tech/en/">
+<link rel="alternate" hreflang="x-default" href="https://tingmo.quinnverse.tech/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Tingmo", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "en", "url": "https://tingmo.quinnverse.tech/en/", "description": "Turns notes you need to remember into read-aloud audio with a synced transcript, per-line looping, record-yourself playback and listening stats.", "featureList": ["Paste or import text, auto-split into lines", "Current line highlighted and auto-scrolled", "Tap a line to jump, loop a single line", "0.75x-2x speed", "Record yourself and play back", "Daily, weekly and monthly listening counts"], "offers": {"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, "isAccessibleForFree": true}</script>
+
+</head>
+<body data-qv-page="product_visit">
+  <div id="app">
+
+    <!-- 文库（首页） -->
+    <section id="view-library" class="view">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">T</span>
+          <span class="brand-name">Tingmo</span>
+        </div>
+        <span class="topbar-spacer"></span>
+        <span id="home-today" class="home-pill">0 lines today</span>
+        <a id="btn-pro" href="/en/#pricing" class="btn-icon" style="text-decoration:none">Pricing</a>
+        <a href="/" hreflang="zh-CN" class="btn-icon" style="text-decoration:none">中文</a>
+        <a href="/en/" hreflang="en" class="btn-icon" style="text-decoration:none">EN</a>
+        <button id="btn-stats" class="btn-icon">📊 Stats</button>
+        <button id="btn-new" data-qv="first_import" data-product="tingmo" class="btn-primary">+ Import</button>
+      </header>
+
+      <!-- Hero（无内容时） -->
+      <div id="hero" class="hero" hidden>
+        <div class="hero-glow"></div>
+        <h1 class="hero-h">Notes you need to remember,<br/>read aloud to you</h1>
+        <p class="hero-p">Paste or import text; it is split into lines and read aloud, with a synced transcript, record-yourself playback and listening stats.</p>
+        <div style="margin:16px 0 0;padding:12px 16px;background:#fff;border:1px solid #d9e3dd;border-left:3px solid #1f6b4f;border-radius:12px;font-size:.96rem;line-height:1.6"><b>In one line: </b>Paste your notes: it reads them line by line, highlights the current line, loops a single line, and lets you record yourself against the original. Data stays in this browser’s IndexedDB — nothing is uploaded.</div>
+        <div class="hero-actions">
+          <button id="btn-new-hero" data-qv="first_import" data-product="tingmo" class="btn-primary lg">+ Import your first text</button>
+          <button id="btn-demo" data-qv="demo_start" data-product="tingmo" class="btn-ghost lg">▶ Hear a sample</button>
+        </div>
+      </div>
+
+      <!-- Continue listening（有内容时） -->
+      
+      <div id="pricing" class="card" style="margin:18px auto 0;max-width:760px;padding:18px 20px;background:#fff;border:1px solid #e6ddd2;border-radius:16px;text-align:left">
+        <div style="font-weight:700;margin-bottom:6px">Pricing</div>
+        <div style="font-size:.95rem;line-height:1.65;color:#6b5b4a">Free while in early access: 3 texts, 1,500 characters each, unlimited listening. A paid plan with card checkout is in the works — card payments are not live yet, so nothing is being sold on this page today.</div>
+      </div>
+
+      <div id="resume" class="resume" hidden>
+        <div class="resume-label">Continue listening</div>
+        <div id="resume-card" class="resume-card">
+          <div id="resume-cover" class="resume-cover">T</div>
+          <div class="resume-body">
+            <div id="resume-title" class="resume-title">—</div>
+            <div id="resume-meta" class="resume-meta">—</div>
+          </div>
+          <div class="resume-play">▶</div>
+        </div>
+      </div>
+
+      <div id="lib-head" class="section-head">
+        <h2>My library</h2>
+        <span id="lib-count" class="section-sub">0</span>
+      </div>
+
+      <div id="item-list" class="item-list"></div>
+
+      <!-- 功能亮点（无内容时） -->
+      <div id="features" class="features" hidden>
+        <div class="feat">
+          <div class="feat-ico">📜</div>
+          <div class="feat-t">Listen with the transcript</div>
+          <div class="feat-d">The current line is highlighted and auto-scrolled; tap any line to start there, and pick any speed from 0.75× to 2×.</div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico">🎤</div>
+          <div class="feat-t">Record yourself</div>
+          <div class="feat-d">Record line by line, play it back against the original, then mark it as known.</div>
+        </div>
+        <div class="feat wide">
+          <div class="feat-ico">📊</div>
+          <div class="feat-t">Listening stats</div>
+          <div class="feat-d">Daily, weekly and monthly counts of the lines you have listened to.</div>
+        </div>
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-glyph">🎧</div>
+        <p class="empty-title">Nothing here yet</p>
+        <p class="empty-desc">Import your first text, or press “Hear a sample” above.</p>
+      </div>
+
+      <p class="app-foot"><a href="#pricing">Pricing</a> · Free during early access</p>
+      <footer class="app-foot">Data stays in this browser · Tingmo v1.2</footer>
+    </section>
+
+    <!-- 导入 -->
+    <section id="view-import" class="view" hidden>
+      <header class="topbar">
+        <button id="btn-import-back" class="btn-icon">‹ Back</button>
+        <div class="topbar-title">Import text</div>
+        <span class="topbar-spacer"></span>
+      </header>
+
+      <div class="import-body">
+        <input id="import-title" class="title-input" placeholder="Name this text (e.g. “Biology chapter 3 — key terms”)" />
+        <textarea id="import-text" class="text-input" placeholder="Paste the text you want to listen to…
+Multiple paragraphs and mixed languages are fine; it splits into lines automatically."></textarea>
+
+        <div class="import-actions">
+          <label class="btn-ghost file-label">
+            📄 Import a file
+            <input id="import-file" type="file" accept=".txt,.md,.markdown,.pdf,.docx,.png,.jpg,.jpeg,.webp,.bmp,text/plain,image/*" hidden />
+          </label>
+          <button id="btn-save" class="btn-primary">Save and start listening →</button>
+        </div>
+
+        <div id="import-hint" class="import-hint" hidden></div>
+      </div>
+    </section>
+
+    <!-- Listening stats -->
+    <section id="view-stats" class="view" hidden>
+      <header class="topbar">
+        <button id="btn-stats-back" class="btn-icon">‹ Back</button>
+        <div class="topbar-title">Listening stats</div>
+        <span class="topbar-spacer"></span>
+      </header>
+
+      <div class="stats-body">
+        <div class="stat-cards">
+          <div class="stat-card"><div class="stat-num" id="stat-today">0</div><div class="stat-label">Today · lines</div></div>
+          <div class="stat-card"><div class="stat-num" id="stat-week">0</div><div class="stat-label">This week · lines</div></div>
+          <div class="stat-card"><div class="stat-num" id="stat-month">0</div><div class="stat-label">This month · lines</div></div>
+        </div>
+        <div class="stat-cards">
+          <div class="stat-card"><div class="stat-num" id="stat-items">0</div><div class="stat-label">Texts</div></div>
+          <div class="stat-card"><div class="stat-num" id="stat-days">0</div><div class="stat-label">Days active</div></div>
+          <div class="stat-card"><div class="stat-num" id="stat-mastered">0</div><div class="stat-label">Lines known</div></div>
+        </div>
+
+        <h3 class="stats-h">Last 7 days</h3>
+        <div id="stat-week-list" class="week-list"></div>
+      </div>
+    </section>
+
+    <!-- 听读（播放器） -->
+    <section id="view-player" class="view" hidden>
+      <header class="topbar">
+        <button id="btn-player-back" class="btn-icon">‹ Library</button>
+        <div id="player-title" class="topbar-title">Title</div>
+        <button id="btn-player-del" class="btn-icon danger">Delete</button>
+      </header>
+
+      <div class="player-hero">
+        <div class="hero-cover"><span class="hero-glyph">T</span></div>
+        <div id="player-sub" class="player-sub">— / — lines</div>
+      </div>
+
+      <div id="player-note" class="player-note" hidden></div>
+
+      <p class="transcript-tip">Tap any line to jump there · at the end of each line: 🎤 record / ▶ playback / ○ mark as known</p>
+
+      <div id="transcript" class="transcript"></div>
+
+      <div class="player-dock" aria-label="Playback controls">
+        <div class="progress-wrap">
+          <div id="progress-bar" class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="btn-prev" class="ctrl-btn" title="Previous line">⏮</button>
+          <button id="btn-play" data-qv="tool_open" data-product="tingmo" class="ctrl-play" title="Play / pause">▶</button>
+          <button id="btn-next" class="ctrl-btn" title="Next line">⏭</button>
+          <button id="btn-replay" class="ctrl-btn" title="Repeat this line">↺</button>
+        </div>
+        <div class="player-toolbar">
+          <div class="speed-group" id="speed-group">
+            <button class="speed-btn" data-rate="0.75">0.75×</button>
+            <button class="speed-btn active" data-rate="1">1×</button>
+            <button class="speed-btn" data-rate="1.25">1.25×</button>
+            <button class="speed-btn" data-rate="1.5">1.5×</button>
+            <button class="speed-btn" data-rate="2">2×</button>
+          </div>
+          <button id="btn-loop" class="chip-toggle" title="单句循环">🔁 Loop this line</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="/vendor/pdf.min.js"></script>
+  <script src="/vendor/mammoth.browser.min.js"></script>
+  <script src="/vendor/tesseract.min.js"></script>
+  <script src="/js/license.js"></script>
+  <script src="/en/app.js"></script>
+  <script src="/js/qv-analytics.js" defer></script>
+</body>
+</html>

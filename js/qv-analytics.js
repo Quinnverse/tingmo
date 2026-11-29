@@ -56,7 +56,17 @@
     extension_install: 1,
     pricing_view: 1,
     checkout_start: 1,
-    purchase: 1
+    purchase: 1,
+    // R1 商业化漏斗
+    product_visit: 1,
+    first_task_completed: 1,
+    quota_reached: 1,
+    pro_view: 1,
+    plan_selected: 1,
+    payment_started: 1,
+    payment_confirmed: 1,
+    activation_success: 1,
+    return_d7: 1
   };
 
   function send(name, params) {
@@ -93,7 +103,20 @@
     }
   }
 
-  function boot() { pageEvent(); autoScan(); }
+  function retention() {
+    try {
+      var now = Date.now();
+      var first = Number(localStorage.getItem('qv_first_at') || 0);
+      if (!first) { localStorage.setItem('qv_first_at', String(now)); return; }
+      var days = Math.floor((now - first) / 86400000);
+      if (days >= 7 && !localStorage.getItem('qv_d7_sent')) {
+        localStorage.setItem('qv_d7_sent', '1');
+        send('return_d7', { days: days });
+      }
+    } catch (e) {}
+  }
+
+  function boot() { pageEvent(); autoScan(); retention(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 

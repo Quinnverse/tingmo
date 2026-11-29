@@ -554,18 +554,22 @@ async function saveAndPlay() {
   if (window.QVPro && !QVPro.has('tingmo', 'unlimited')) {
     const _n = (await dbAll(STORE_ITEMS)).length;
     if (_n >= 3) {
-      showHint('免费版最多保存 3 篇材料。Pro 扩容包（7 天 ¥6 起）可无限保存。', true);
+      if (window.qvTrack) qvTrack('quota_reached', { product: 'tingmo', kind: 'items' });
+      showHint('免费版最多保存 3 篇材料。Pro（7 天 ¥2.9 起）可无限保存。', true);
       if (confirm('免费版最多保存 3 篇材料。开通 Pro 扩容包解锁无限？')) location.href = '/pro/';
       return;
     }
     if (text.length > 1500) {
+      if (window.qvTrack) qvTrack('quota_reached', { product: 'tingmo', kind: 'chars' });
       showHint('这段 ' + text.length + ' 字，超过免费版单篇 1500 字上限。', true);
-      if (confirm('免费版单篇最多 1500 字。开通 Pro 扩容包解锁到 2 万字？')) location.href = '/pro/';
+      if (confirm('免费版单篇最多 1500 字。开通 Pro 解锁到 2 万字？')) location.href = '/pro/';
       return;
     }
   }
   const item = { id: uid(), title, text, sentences, mastered: {}, createdAt: Date.now() };
+  const _isFirst = (await dbAll(STORE_ITEMS)).length === 0;
   await dbPut(item, STORE_ITEMS);
+  if (_isFirst && window.qvTrack) qvTrack('first_task_completed', { product: 'tingmo' });
   el.importTitle.value = ''; el.importText.value = ''; el.importHint.hidden = true;
   openPlayer(item);
 }
