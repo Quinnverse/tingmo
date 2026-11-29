@@ -550,6 +550,20 @@ async function saveAndPlay() {
   if (!text) { showHint('请粘贴或导入要听的文字～'); el.importText.focus(); return; }
   const sentences = splitSentences(text);
   if (!sentences.length) { showHint('没识别到有效文字，换段内容试试～'); return; }
+  // ---- Pro 限额（免费版：3 篇材料、单篇 1500 字）----
+  if (window.QVPro && !QVPro.has('tingmo', 'unlimited')) {
+    const _n = (await dbAll(STORE_ITEMS)).length;
+    if (_n >= 3) {
+      showHint('免费版最多保存 3 篇材料。Pro 扩容包（7 天 ¥6 起）可无限保存。', true);
+      if (confirm('免费版最多保存 3 篇材料。开通 Pro 扩容包解锁无限？')) location.href = '/pro/';
+      return;
+    }
+    if (text.length > 1500) {
+      showHint('这段 ' + text.length + ' 字，超过免费版单篇 1500 字上限。', true);
+      if (confirm('免费版单篇最多 1500 字。开通 Pro 扩容包解锁到 2 万字？')) location.href = '/pro/';
+      return;
+    }
+  }
   const item = { id: uid(), title, text, sentences, mastered: {}, createdAt: Date.now() };
   await dbPut(item, STORE_ITEMS);
   el.importTitle.value = ''; el.importText.value = ''; el.importHint.hidden = true;
