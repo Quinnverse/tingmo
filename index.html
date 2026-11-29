@@ -26,7 +26,7 @@
         <span class="topbar-spacer"></span>
         <span id="home-today" class="home-pill">今日 0 句</span>
         <button id="btn-stats" class="btn-icon">📊 记录</button>
-        <button id="btn-new" class="btn-primary">＋ 导入</button>
+        <button id="btn-new" data-qv="first_import" data-product="tingmo" class="btn-primary">＋ 导入</button>
       </header>
 
       <!-- Hero（无内容时） -->
@@ -35,8 +35,8 @@
         <h1 class="hero-h">把要背的文字<br/>听它读给你听</h1>
         <p class="hero-p">粘贴或导入文字，自动分句朗读 · 带同步文稿 · 录音自背 · 按日 / 周 / 月记录。</p>
         <div class="hero-actions">
-          <button id="btn-new-hero" class="btn-primary lg">＋ 导入第一段</button>
-          <button id="btn-demo" class="btn-ghost lg">▶ 试听示例</button>
+          <button id="btn-new-hero" data-qv="first_import" data-product="tingmo" class="btn-primary lg">＋ 导入第一段</button>
+          <button id="btn-demo" data-qv="demo_start" data-product="tingmo" class="btn-ghost lg">▶ 试听示例</button>
         </div>
       </div>
 
@@ -166,7 +166,7 @@
         </div>
         <div class="controls">
           <button id="btn-prev" class="ctrl-btn" title="上一句">⏮</button>
-          <button id="btn-play" class="ctrl-play" title="播放 / 暂停">▶</button>
+          <button id="btn-play" data-qv="tool_open" data-product="tingmo" class="ctrl-play" title="播放 / 暂停">▶</button>
           <button id="btn-next" class="ctrl-btn" title="下一句">⏭</button>
           <button id="btn-replay" class="ctrl-btn" title="重读当前句">↺</button>
         </div>
@@ -189,5 +189,6 @@
   <script src="./vendor/mammoth.browser.min.js"></script>
   <script src="./vendor/tesseract.min.js"></script>
   <script src="./app.js"></script>
+  <script src="/js/qv-analytics.js" defer></script>
 </body>
 </html>
