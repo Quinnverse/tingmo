@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>通勤听笔记：听墨、系统朗读、播客怎么选</title>
+<meta name="description" content="三种都能听，差别在于能不能定位到那一句、能不能停下来复述。用一张对照表判断你的材料该用哪种，附「听会了没有」的三步检验。">
+<link rel="canonical" href="https://tingmo.quinnverse.tech/guides/tingmo-vs-readers/">
+<meta property="og:title" content="通勤听笔记：听墨、系统朗读、播客怎么选">
+<meta property="og:description" content="差别不在音色，在于你能不能定位到那一句、停下来复述。">
+<meta property="og:url" content="https://tingmo.quinnverse.tech/guides/tingmo-vs-readers/"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"通勤听笔记：听墨、系统朗读、播客怎么选","description":"三种都能听，差别在于能不能定位到那一句、能不能停下来复述。","url":"https://tingmo.quinnverse.tech/guides/tingmo-vs-readers/","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Organization","name":"Quinnverse","url":"https://quinnverse.tech/"},"publisher":{"@type":"Organization","name":"Quinnverse","url":"https://quinnverse.tech/"},"mainEntityOfPage":"https://tingmo.quinnverse.tech/guides/tingmo-vs-readers/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"听墨","item":"https://tingmo.quinnverse.tech/"},{"@type":"ListItem","position":2,"name":"笔记转音频","item":"https://tingmo.quinnverse.tech/guides/turn-notes-into-audio/"},{"@type":"ListItem","position":3,"name":"三种听法怎么选","item":"https://tingmo.quinnverse.tech/guides/tingmo-vs-readers/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"音色是真人吗？","acceptedAnswer":{"@type":"Answer","text":"不是。语音由浏览器调用系统合成，音色随设备和系统语音包变化，同一段文字在手机和电脑上听起来会不一样。"}},{"@type":"Question","name":"导入的内容会传到服务器吗？","acceptedAnswer":{"@type":"Answer","text":"不会。听墨是纯前端工具，文库和听读记录保存在本机浏览器。"}},{"@type":"Question","name":"能离线用吗？","acceptedAnswer":{"@type":"Answer","text":"取决于设备是否已安装对应语音包。合成在本地完成，但没有语音包时可能无法出声或只能选到有限的音色。"}},{"@type":"Question","name":"听完就算背会了吗？","acceptedAnswer":{"@type":"Answer","text":"不算。要加一步复述：听到卡住的那句停下来，用自己的话说一遍，再录音回放对照原文。"}}]}</script>
+<style>:root{--paper:#f7f1ea;--ink:#33241c;--brand:#77482a;--line:#e3d3c3}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,-apple-system,sans-serif}a{color:var(--brand)}header{border-bottom:1px solid var(--line)}nav,main,footer{width:min(100% - 40px,1030px);margin:auto}nav{display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:66px}nav a{font-weight:700;text-decoration:none}.hero{padding:56px 0 26px}.eyebrow{color:var(--brand);font-weight:700}.lead{max-width:60ch;color:#584239;font-size:1.1rem}h1,h2,h3{line-height:1.2;letter-spacing:-.025em}h1{font-size:clamp(2.1rem,5vw,3.4rem);max-width:20ch;margin:.3em 0}h2{font-size:1.45rem;margin:0 0 .6em}h3{margin:1.1em 0 .4em;font-size:1.02rem}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3.5vw,30px);margin:0 0 18px}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:700;padding:10px 16px;text-decoration:none}.ghost{background:#fff;color:var(--brand)}.muted{color:#5b4a40}table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:.94rem;background:#fff}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{background:#fbf4ec}caption{caption-side:bottom;font-size:.82rem;color:#6a564a;padding-top:8px;text-align:left}ol,ul{padding-left:1.4em}li{margin:.35em 0}.cf{margin:14px 0 0;font-size:.86rem;color:#6a564a}.meta{font-size:.88rem;color:#6a564a;margin:6px 0 0}footer{padding:22px 0 34px;color:#5b4a40}footer a{margin-right:14px}@media(max-width:560px){table{display:block;overflow-x:auto}.hero{padding-top:32px}nav,main,footer{width:calc(100% - 28px)}}</style>
+</head>
+<body>
+<header><nav aria-label="站点"><a href="/">听墨 TingMo</a><a href="/guides/turn-notes-into-audio/">笔记转音频</a></nav></header>
+<main>
+<section class="hero">
+<p class="eyebrow">选择指南</p>
+<h1>通勤听笔记：三种听法怎么选</h1>
+<p class="lead">系统朗读、播客、听墨都能出声，真正的差别只有两点：你能不能定位到卡住的那一句，以及能不能停下来复述一遍。</p>
+<p class="meta">最后更新：2026-11-29 · Quinnverse</p>
+</section>
+
+<section class="panel">
+<h2>先做一句话判断</h2>
+<ul>
+<li>只是想把一份文档<b>从头听一遍</b> → 系统朗读就够，不必换工具。</li>
+<li>你已经有固定的播客/有声书来源，<b>目的是拓宽而不是背</b> → 继续听播客，笔记另记。</li>
+<li>材料是<b>要背的一段</b>：定义、条件、例子首尾相接 → 用能点句、能循环、能录音对照的方式听。</li>
+</ul>
+</section>
+
+<section class="panel">
+<h2>一张表看清差别</h2>
+<table>
+<thead><tr><th>维度</th><th>系统朗读（浏览器 / 手机自带）</th><th>播客、有声书</th><th>听墨</th></tr></thead>
+<tbody>
+<tr><td>素材来源</td><td>任意可选中文字</td><td>已出版音频</td><td>粘贴或导入你自己的文字</td></tr>
+<tr><td>文稿同步</td><td>无</td><td>无（或平台章节）</td><td>当前句高亮并自动滚动</td></tr>
+<tr><td>跳到某一句</td><td>拖进度条，靠猜位置</td><td>按章节</td><td>点哪句从哪句读，可单句循环</td></tr>
+<tr><td>倍速</td><td>系统级设置</td><td>播放器提供</td><td>0.75×–2× 页内调</td></tr>
+<tr><td>复述检验</td><td>没有</td><td>没有</td><td>听完录一句，回放对照</td></tr>
+<tr><td>进度记录</td><td>无</td><td>平台记录收听</td><td>按日 / 周 / 月记听读句数</td></tr>
+<tr><td>音色</td><td>设备自带语音</td><td>真人</td><td>浏览器调用系统合成，随设备变化</td></tr>
+</tbody>
+<caption>没有一项是「更好」，只有「更适合背」。听一段有结构、需要复述的材料时，能不能定位到那一句，决定你练的是耳朵还是记忆。</caption>
+</table>
+</section>
+
+<section class="panel">
+<h2>三种场景，各自怎么做</h2>
+
+<h3>一、只想把一份文档读完</h3>
+<p>用系统朗读，省事，也不用导入。这类场景的目标是「过一遍」，不是「记住某一句」，加工具只会多一步操作。</p>
+
+<h3>二、已经有播客来源</h3>
+<p>继续听。播客的价值是观点和新信息，不是精确复述；把听到的内容记成一句话笔记，比自己再合成一遍更有用。</p>
+
+<h3>三、要背一段有结构的材料</h3>
+<p>把这一段切成 100–200 字的块，一块只讲一件事：先定义，再条件，再例子。导入后整块听一遍，标出一处卡住的地方，然后单句循环，停下来复述，录音回放对照原文。最后在「会了」上做标记，第二天只重听没标记的。</p>
+</section>
+
+<section class="panel">
+<h2>怎么判断「听会了」</h2>
+<ol>
+<li><b>整块听一遍</b>，不暂停。听完能说出这一段讲的是哪件事，才算听懂。</li>
+<li><b>标一处卡点</b>。只标一处，标多了等于没标。</li>
+<li><b>单句循环后复述</b>，用自己的话说一遍，录音回放。原句和你的复述对不上，就回去再听那一句。</li>
+</ol>
+<p class="cf">听十遍而不复述，通常只得到「耳熟」。耳熟在考场上帮不了你选出那个限定词。</p>
+</section>
+
+<section class="panel">
+<h2>常见问题</h2>
+<h3>音色是真人吗？</h3>
+<p>不是。语音由浏览器调用系统合成，音色随设备和系统语音包变化，同一段文字在手机和电脑上听起来会不一样。</p>
+<h3>导入的内容会传到服务器吗？</h3>
+<p>不会。听墨是纯前端工具，文库和听读记录保存在本机浏览器。</p>
+<h3>能离线用吗？</h3>
+<p>取决于设备是否已安装对应语音包。合成在本地完成，但没有语音包时可能无法出声，或只能选到有限的音色。</p>
+<h3>听完就算背会了吗？</h3>
+<p>不算。要加一步复述：听到卡住的那句停下来，用自己的话说一遍，再录音回放对照原文。</p>
+</section>
+
+<section class="panel">
+<h2>接着看</h2>
+<ul>
+<li><a href="/guides/turn-notes-into-audio/">把笔记转成听读材料</a>：分段、导入、循环的具体步骤。</li>
+<li><a href="/examples/commute-review/">通勤复习示例</a>：一段 17 秒样例，先听音色再决定。</li>
+</ul>
+<div class="actions"><a class="btn" href="/examples/commute-review/">听 17 秒示例</a><a class="btn ghost" href="/">打开听墨</a></div>
+</section>
+</main>
+<footer><a href="/">听墨</a><a href="/guides/turn-notes-into-audio/">笔记转音频</a><a href="https://quinnverse.tech/">Quinnverse</a></footer>
+</body>
+</html>

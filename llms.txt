@@ -1,0 +1,28 @@
+# 听墨 TingMo
+
+> 纯前端的文字转语音听读工具。把要背的文字粘贴进来，按句朗读并高亮当前句，支持倍速、点句跳读和单句循环。内容、录音与听读记录保存在浏览器本地。
+
+站点：https://tingmo.quinnverse.tech/
+
+## 关键页面
+
+- [首页](https://tingmo.quinnverse.tech/)：粘贴或导入自己的材料，开始听读
+- [使用指南](https://tingmo.quinnverse.tech/guides/turn-notes-into-audio/)：三步把笔记改成适合听的内容
+- [音频示例](https://tingmo.quinnverse.tech/examples/commute-review/)：一段自录示例，可试单句循环
+
+- [三种听法怎么选](https://tingmo.quinnverse.tech/guides/tingmo-vs-readers/)：系统朗读、播客、听墨的适用边界
+
+## 适用
+
+- 通勤、散步、做饭时复习专业课笔记和长段材料。
+- 想把「看」换成「听 + 跟读」的背诵场景。
+
+## 边界
+
+- 语音由浏览器自带语音合成提供，音色取决于设备和系统；不支持语音合成的浏览器会提示更换。
+- 内容不上传服务器，换设备不会自动同步。
+- 公式、图表这类需要看的内容，需要先补一段口头说明再听。
+
+## 工作室
+
+- [Quinnverse](https://quinnverse.tech/)：产品与方法记录
