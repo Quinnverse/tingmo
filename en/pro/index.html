@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b06a3b">
+<title>Tingmo Pro · pricing</title>
+<link rel="canonical" href="https://tingmo.quinnverse.tech/en/pro/">
+<link rel="alternate" hreflang="zh-CN" href="https://tingmo.quinnverse.tech/pro/">
+<link rel="alternate" hreflang="en" href="https://tingmo.quinnverse.tech/en/pro/">
+<style>
+:root{--accent:#b06a3b;--soft:#FBF1E8}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",sans-serif;
+color:#1c1c1e;background:#fafafa;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:28px 18px 64px}
+.nav{display:flex;align-items:center;gap:12px;margin-bottom:26px;font-size:.92rem}
+.nav a{color:#555;text-decoration:none}
+.nav a:hover{color:var(--accent)}
+.nav .sp{flex:1}
+h1{font-size:1.72rem;line-height:1.28;margin:0 0 10px;letter-spacing:-.01em}
+.lead{color:#5b5b60;line-height:1.65;margin:0 0 22px;font-size:1rem}
+.card{background:#fff;border:1px solid #e8e8ee;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.plans{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin:2px 0 0}
+@media(max-width:640px){.plans{grid-template-columns:1fr}}
+.plan{position:relative;border:1px solid #e8e8ee;border-radius:14px;padding:16px 14px;cursor:pointer;background:#fff;transition:.15s}
+.plan:hover{border-color:var(--accent)}
+.plan.on{border-color:var(--accent);background:var(--soft);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 22%,transparent)}
+.plan .d{font-size:.78rem;color:#6c6c72;text-transform:uppercase;letter-spacing:.06em}
+.plan .p{font-size:1.5rem;font-weight:800;margin:6px 0 2px}
+.plan .s{font-size:.8rem;color:#6c6c72}
+.badge{position:absolute;top:-9px;left:12px;background:var(--accent);color:#fff;font-size:.68rem;padding:2px 8px;border-radius:999px}
+.cta{display:block;width:100%;margin-top:18px;border:0;border-radius:13px;padding:15px;font-size:1rem;font-weight:700;
+background:var(--accent);color:#fff;cursor:pointer}
+.cta:disabled{opacity:.6;cursor:default}
+.msg{margin-top:12px;font-size:.9rem;line-height:1.6;color:#7a4a1e;background:#FFF7ED;border:1px solid #FDE3C4;border-radius:12px;padding:12px 14px;display:none}
+.msg.show{display:block}
+.fine{margin-top:16px;font-size:.82rem;color:#76767c;line-height:1.6}
+.list{margin:14px 0 0;padding:0 0 0 4px;list-style:none;font-size:.9rem;color:#4c4c52;line-height:1.9}
+.list li::before{content:"✓ ";color:var(--accent);font-weight:700}
+.foot{margin-top:34px;font-size:.8rem;color:#9a9aa0;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><a href="/en/">← Tingmo</a><span class="sp"></span><a href="/pro/" hreflang="zh-CN">中文</a></div>
+  <h1>Tingmo Pro</h1>
+  <p class="lead">Remove the limits while early-access pricing lasts. Pay once by card, get an activation code, use it on any device you own.</p>
+
+  <div class="card">
+    <div class="plans" id="plans">
+      <div class="plan" data-days="7"><div class="d">7 days</div><div class="p">$1.9</div><div class="s">One exam, one week</div></div>
+      <div class="plan on" data-days="30"><span class="badge">Most picked</span><div class="d">30 days</div><div class="p">$4.9</div><div class="s">A month of study</div></div>
+      <div class="plan" data-days="365"><div class="d">365 days</div><div class="p">$19.9</div><div class="s">Long-term learners</div></div>
+    </div>
+    <ul class="list"><li>Unlimited texts and characters</li><li>Record-yourself playback and listening stats kept</li><li>Works offline, data stays in your browser</li></ul>
+    <button class="cta" id="buy">Continue to card checkout · <span id="amt">$4.9</span></button>
+    <div class="msg" id="msg"></div>
+    <div class="fine">One-time payment. Nothing renews automatically; the term starts when you activate the code.</div>
+  </div>
+
+  <p class="foot">Card payments are processed by Creem. No account is created on our side; the activation code is tied to the plan and the date you activate it.</p>
+</div>
+<script>
+(function(){
+  var app='tingmo', sel=30, price={7:'$1.9',30:'$4.9',365:'$19.9'};
+  var plans=document.querySelectorAll('.plan');
+  plans.forEach(function(el){el.addEventListener('click',function(){
+    plans.forEach(function(x){x.classList.remove('on')}); el.classList.add('on');
+    sel=Number(el.dataset.days); document.getElementById('amt').textContent=price[sel];
+  });});
+  function show(t){var m=document.getElementById('msg');m.textContent=t;m.classList.add('show');}
+  document.getElementById('buy').addEventListener('click',function(){
+    var btn=this; btn.disabled=true; var old=btn.innerHTML; btn.textContent='Opening checkout…';
+    fetch('/api/creem/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({app:app,days:sel})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};})})
+      .then(function(res){
+        if(res.ok && res.j.url){ location.href=res.j.url; return; }
+        btn.disabled=false; btn.innerHTML=old;
+        if(res.j && res.j.error==='not_configured')
+          show('Card checkout is not live yet. We are finishing the payment setup — nothing has been charged. If you want this plan now, write to qiyunzhang1127@gmail.com and we will send a code.');
+        else show('Checkout could not start (card payments are being connected). Nothing has been charged.');
+      })
+      .catch(function(){btn.disabled=false;btn.innerHTML=old;show('Network error — nothing has been charged. Try again in a moment.');});
+  });
+})();
+</script>
+</body>
+</html>

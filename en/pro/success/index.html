@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Payment · activation code</title>
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:#fafafa;color:#1c1c1e}
+.wrap{max-width:640px;margin:0 auto;padding:40px 18px}
+h1{font-size:1.4rem;margin:0 0 8px}
+p{color:#5b5b60;line-height:1.65}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;background:#fff;border:1px solid #e6e6ec;
+border-radius:12px;padding:16px;margin:14px 0;font-size:.95rem}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 18px;background:#1c1c1e;color:#fff;font-weight:600;cursor:pointer;text-decoration:none}
+.hint{font-size:.86rem;color:#76767c}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Payment received</h1>
+  <p id="status">Waiting for the payment confirmation from Creem…</p>
+  <pre class="code" id="code" hidden></pre>
+  <button class="btn" id="copy" hidden>Copy code</button>
+  <p class="hint" id="hint"></p>
+  <p class="hint"><a href="/en/">← Back to Tingmo</a></p>
+</div>
+<script>
+(function(){
+  var rid=new URLSearchParams(location.search).get('rid')||'';
+  var tries=0, done=false;
+  function poll(){
+    if(done) return;
+    fetch('/api/creem/order?rid='+encodeURIComponent(rid)).then(function(r){return r.json();}).then(function(j){
+      if(j && j.found && j.code){
+        done=true;
+        document.getElementById('status').textContent='Payment confirmed. Your activation code:';
+        var c=document.getElementById('code'); c.hidden=false; c.textContent=j.code;
+        var b=document.getElementById('copy'); b.hidden=false;
+        b.onclick=function(){navigator.clipboard.writeText(j.code); b.textContent='Copied';};
+        document.getElementById('hint').textContent='Open Tingmo, press “Activate” and paste this code. The term starts today.';
+        return;
+      }
+      if(++tries<40) setTimeout(poll,1500);
+      else document.getElementById('status').textContent='Still waiting for confirmation. Keep this page’s link and reopen it in a minute — the code appears here as soon as Creem confirms.';
+    }).catch(function(){ if(++tries<40) setTimeout(poll,2000); });
+  }
+  if(!rid) document.getElementById('status').textContent='This page needs the reference from the checkout link. Open the link Creem sent you after payment.';
+  else poll();
+})();
+</script>
+</body>
+</html>
