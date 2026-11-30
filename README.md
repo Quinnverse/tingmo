@@ -4,6 +4,14 @@
 
 > 取名「听墨」：墨即书写，听墨＝听文字。内容存在浏览器本地（IndexedDB），不依赖后端、不泄露、免费。
 
+## 在线版（推荐先用这个）
+
+- 中文：https://tingmo.quinnverse.tech/
+- English：https://tingmo.quinnverse.tech/en/
+- 线上版不需要注册：打开网页、粘上文字就能听。内容、录音与听读记录存在浏览器本地；换设备时生成 6 位同步码，在另一台设备领取即可。
+- 本仓库是纯前端开源版（浏览器自带嗓音）；线上版另提供云端音色与整段 mp3 导出（Pro，一次性付费，不自动续费）。
+- 使用场景：https://tingmo.quinnverse.tech/scenarios/ ・和其他朗读工具的区别：https://tingmo.quinnverse.tech/vs/
+
 ## 功能
 - 📝 粘贴文字，或导入 `.txt` / `.md` / `.pdf` / `.docx` / **图片**，自动 OCR 与分句
 - 🔊 浏览器 Web Speech API 中英双语 TTS：中文优先大陆普通话，英文自动切换标准英语音色
@@ -24,7 +32,7 @@
 3. 仓库 **Settings → Pages**，Source 选 `main` 分支 `/root`，保存。
 4. 几分钟后访问 `https://<你的用户名>.github.io/tingmo/`。
 
-## 已知边界（v1）
+## 本仓库 v1 的已知边界
 - 语音质量取决于**系统自带嗓音**：Windows 上为系统中文 SAPI 嗓，可用但偏机器感；macOS / iOS 上嗓音更自然。
 - 部分浏览器（尤其旧版）不支持 `speechSynthesis`，会提示换浏览器。
 - 暂不支持 PDF / Word 直接导入（v1 只吃纯文本 / Markdown）；需要可后续补解析。
